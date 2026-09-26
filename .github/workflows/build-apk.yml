@@ -33,9 +33,19 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
-      - name: Upload APK artifact
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: shockalarm-home-tab-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 30
+
+      - name: Build profile APKs (split per ABI, smaller)
+        run: flutter build apk --profile --split-per-abi
+
+      - name: Upload profile APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: shockalarm-home-tab-profile-apks
+          path: build/app/outputs/flutter-apk/app-*-profile.apk
           retention-days: 30
